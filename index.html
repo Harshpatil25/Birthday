@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Happy Birthday Undirr! 🎂🏏🍫⚡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Full-screen Confetti Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Background Emojis -->
+  <div id="floating-bg" aria-hidden="true"></div>
+
+  <!-- Fake Notification Toast Container -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- 1. WELCOME PRANK OVERLAY -->
+  <div id="welcome-overlay" class="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div class="welcome-card">
+      <div class="welcome-badge">🚨 URGENT BIRTHDAY ALERT</div>
+      <h1 id="welcome-title" class="welcome-title">HEY UNDIRR! 👀</h1>
+      <p class="welcome-subtitle">
+        So... someone told us it's your birthday. We're still investigating how someone this annoying survived another year.
+      </p>
+
+      <div class="warning-box">
+        <span class="warning-icon">⚠️</span>
+        <span><strong>WARNING:</strong> An extremely annoying birthday experience is about to begin.</span>
+      </div>
+
+      <div id="loader-area" class="loader-area">
+        <div class="progress-track">
+          <div id="welcome-progress-bar" class="progress-fill"></div>
+        </div>
+        <p id="welcome-status-msg" class="status-msg">Preparing your birthday celebration...</p>
+      </div>
+
+      <div id="welcome-popup" class="welcome-popup hidden">
+        <div class="popup-emoji">🎉</div>
+        <h2>CONGRATULATIONS UNDIRR! 🎉</h2>
+        <p>You have successfully survived another year of being everyone's headache.</p>
+        <button id="enter-site-btn" class="btn btn-primary btn-lg" type="button">
+          THANK YOU, I GUESS.
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY TOP HUD (Progress + Sound Toggle) -->
+  <header id="top-hud" class="top-hud hidden">
+    <div class="hud-inner">
+      <div class="suffering-wrap">
+        <div class="suffering-label">
+          <span>UNDIRR'S BIRTHDAY ADVENTURE:</span>
+          <strong id="progress-percent">10% COMPLETED</strong>
+        </div>
+        <div class="hud-progress-track">
+          <div id="hud-progress-bar" class="hud-progress-fill" style="width: 10%;"></div>
+        </div>
+      </div>
+      <button id="sound-toggle-btn" class="sound-btn" type="button" aria-pressed="false" title="Toggle funny sound effects">
+        <span id="sound-icon">🔇</span>
+        <span id="sound-text">OFF</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content" class="main-content hidden">
+    <!-- 2. MAIN BIRTHDAY SCREEN -->
+    <section id="hero-section" class="section hero-section">
+      <div class="container">
+        <div class="hero-card card">
+          <div class="sticker sticker-top-left">⚡</div>
+          <div class="sticker sticker-top-right">🏏</div>
+
+          <p class="eyebrow-pill">OFFICIAL CHAOS EDITION</p>
+          <h1 class="hero-heading">
+            <span class="bounce-word">HAPPY</span>
+            <span class="bounce-word delay-1">BIRTHDAYYYYY!</span>
+          </h1>
+          <h2 class="hero-name">UN-DIRRRRR! 💗</h2>
+
+          <!-- Personalised SVG Birthday Illustration -->
+          <div class="hero-illustration" aria-hidden="true">
+            <svg viewBox="0 0 340 230" class="birthday-svg">
+              <!-- Balloons -->
+              <g class="svg-balloon b1">
+                <path d="M52 100 Q48 140 60 175" stroke="#9d4edd" stroke-width="2" fill="none" />
+                <ellipse cx="52" cy="65" rx="22" ry="28" fill="#ff5d8f" />
+                <ellipse cx="45" cy="54" rx="5" ry="9" fill="#ffacc5" opacity="0.7" />
+                <polygon points="52,93 47,100 57,100" fill="#ff5d8f" />
+              </g>
+              <g class="svg-balloon b2">
+                <path d="M288 95 Q292 135 280 175" stroke="#9d4edd" stroke-width="2" fill="none" />
+                <ellipse cx="288" cy="60" rx="22" ry="28" fill="#ffd166" />
+                <ellipse cx="281" cy="49" rx="5" ry="9" fill="#fff3b0" opacity="0.8" />
+                <polygon points="288,88 283,95 293,95" fill="#ffd166" />
+              </g>
+
+              <!-- Cricket Bat & Ball (Left) -->
+              <g transform="translate(18, 138) rotate(-20)">
+                <rect x="0" y="0" width="12" height="22" rx="3" fill="#5a189a" />
+                <rect x="-4" y="22" width="20" height="44" rx="5" fill="#e9c46a" stroke="#2b133d" stroke-width="2" />
+              </g>
+              <circle cx="58" cy="196" r="10" fill="#d90429" stroke="#2b133d" stroke-width="2" />
+              <path d="M51 190 Q58 196 65 202" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="2,2" fill="none" />
+
+              <!-- KitKat-style Chocolate Bar (Right) -->
+              <g transform="translate(268, 148) rotate(12)">
+                <rect x="0" y="0" width="44" height="32" rx="5" fill="#d62828" stroke="#2b133d" stroke-width="2" />
+                <rect x="6" y="7" width="32" height="18" rx="4" fill="#ffffff" />
+                <text x="22" y="19" font-size="8" font-weight="bold" fill="#d62828" text-anchor="middle">BREAK</text>
+              </g>
+
+              <!-- Running Shoe (Bottom Right) -->
+              <g transform="translate(245, 192)">
+                <path d="M0 14 Q18 14 28 4 L38 10 L42 18 L0 18 Z" fill="#9d4edd" stroke="#2b133d" stroke-width="2" />
+                <rect x="0" y="17" width="44" height="5" rx="2" fill="#ffd166" stroke="#2b133d" stroke-width="1.5" />
+              </g>
+
+              <!-- Center Cake -->
+              <rect x="105" y="148" width="130" height="45" rx="12" fill="#ff85a1" stroke="#2b133d" stroke-width="2" />
+              <rect x="118" y="118" width="104" height="34" rx="10" fill="#fbb1bd" stroke="#2b133d" stroke-width="2" />
+              <path d="M118 128 Q131 139 144 128 Q157 139 170 128 Q183 139 196 128 Q209 139 222 128 L222 118 L118 118 Z" fill="#ffffff" />
+              <rect x="142" y="94" width="7" height="24" rx="3" fill="#ffd166" />
+              <rect x="166" y="90" width="7" height="28" rx="3" fill="#c77dff" />
+              <rect x="190" y="94" width="7" height="24" rx="3" fill="#ff5d8f" />
+              <ellipse cx="145.5" cy="87" rx="4.5" ry="7" fill="#ff9f1c" class="svg-flame" />
+              <ellipse cx="169.5" cy="83" rx="4.5" ry="7" fill="#ff9f1c" class="svg-flame" />
+              <ellipse cx="193.5" cy="87" rx="4.5" ry="7" fill="#ff9f1c" class="svg-flame" />
+
+              <!-- Magical Stars, Letters & Hearts -->
+              <text x="105" y="62" font-size="18">⭐</text>
+              <text x="218" y="62" font-size="18">✨</text>
+              <text x="162" y="45" font-size="20">✉️</text>
+              <text x="116" y="218" font-size="18">💖</text>
+              <text x="210" y="218" font-size="18">👟</text>
+            </svg>
+          </div>
+
+          <p class="hero-roast">
+            "Another year older, but don't worry... your maturity is still loading."
+          </p>
+
+          <div class="hero-buttons">
+            <button id="btn-birthday-girl" class="btn btn-primary btn-lg" type="button">
+              I'M THE BIRTHDAY GIRL 👑
+            </button>
+            <button id="btn-angel" class="btn btn-secondary btn-lg" type="button">
+              I'M AN ANGEL 😇
+            </button>
+          </div>
+
+          <div id="hero-response" class="hero-response hidden" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DHONI & CRICKET CORNER -->
+    <section id="cricket-section" class="section">
+      <div class="container">
+        <div class="card cricket-card">
+          <div class="section-tag">CRICKET &amp; CSK SPECIAL 🏏💛</div>
+          <h2 class="section-title">THE UNDIRR PREMIER LEAGUE</h2>
+
+          <div class="player-profile">
+            <div class="profile-header">
+              <span class="jersey-badge">#404</span>
+              <div>
+                <h3 class="player-name">PLAYER NAME: UNDIRR</h3>
+                <p class="player-team">TEAM: Chennai Headaches XI 💛</p>
+              </div>
+            </div>
+            <div class="profile-stats">
+              <div class="stat-row"><span>ROLE:</span><strong>Professional Drama Creator</strong></div>
+              <div class="stat-row"><span>BATTING STYLE:</span><strong>Depends on mood.</strong></div>
+              <div class="stat-row"><span>BOWLING STYLE:</span><strong>Throws unnecessary attitude.</strong></div>
+              <div class="stat-row"><span>FIELDING:</span><strong>Runs away from responsibilities.</strong></div>
+            </div>
+            <div class="trophy-banner">
+              🏆 UNDIRR — PLAYER OF THE MATCH FOR BEING ANNOYING.
+            </div>
+          </div>
+
+          <div class="cricket-actions">
+            <button id="commentary-btn" class="btn btn-accent btn-lg" type="button">
+              START LIVE COMMENTARY 🎙️
+            </button>
+            <button id="dhoni-btn" class="btn btn-secondary btn-lg" type="button">
+              WHAT WOULD DHONI SAY? 🧤
+            </button>
+          </div>
+
+          <div id="cricket-output" class="cricket-output hidden" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. THE KITKAT CHOCOLATE ZONE -->
+    <section id="kitkat-section" class="section">
+      <div class="container">
+        <div class="card kitkat-card">
+          <div class="section-tag">BREAK TIME 🍫</div>
+          <h2 class="section-title">EMERGENCY KITKAT SUPPLY</h2>
+          <p class="section-desc">Because apparently, your happiness depends on chocolate.</p>
+
+          <!-- Wrapper Opening Animation Box -->
+          <div id="kitkat-wrapper-stage" class="kitkat-stage">
+            <div id="kitkat-hero-bar" class="kitkat-bar-art">
+              <div class="kitkat-foil"></div>
+              <div class="kitkat-sleeve">
+                <span class="kitkat-logo">KitKat*</span>
+                <small>UNDIRR EDITION</small>
+              </div>
+            </div>
+          </div>
+
+          <button id="claim-kitkat-btn" class="btn btn-danger btn-lg" type="button">
+            CLAIM YOUR FREE KITKAT 🍫
+          </button>
+
+          <div id="kitkat-reward-box" class="reveal-box hidden" aria-live="polite"></div>
+
+          <div class="kitkat-collector">
+            <p class="collector-title">Tap the virtual KitKats below to collect all 5:</p>
+            <div id="kitkat-grid" class="kitkat-grid">
+              <button class="mini-kitkat" type="button" aria-label="Collect KitKat 1">🍫</button>
+              <button class="mini-kitkat" type="button" aria-label="Collect KitKat 2">🍫</button>
+              <button class="mini-kitkat" type="button" aria-label="Collect KitKat 3">🍫</button>
+              <button class="mini-kitkat" type="button" aria-label="Collect KitKat 4">🍫</button>
+              <button class="mini-kitkat" type="button" aria-label="Collect KitKat 5">🍫</button>
+            </div>
+            <p id="kitkat-counter" class="attempts-badge">Collected: 0 / 5</p>
+            <div id="kitkat-five-msg" class="reveal-box hidden" aria-live="polite">
+              <h3>YOU'VE WON 5 VIRTUAL KITKATS!</h3>
+              <p>Real chocolate delivery: Rejected by management. 😭</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. THE RUNAWAY BUTTON CHALLENGE -->
+    <section id="runaway-section" class="section">
+      <div class="container">
+        <div class="card runaway-card">
+          <div class="section-tag">ATHLETICS TEST 🏃‍♀️💨</div>
+          <h2 class="section-title">THE RUNAWAY BUTTON CHALLENGE</h2>
+          <p class="section-desc">Go ahead, athlete. Catch the button for your surprise.</p>
+
+          <div id="runaway-arena" class="runaway-arena">
+            <button id="runaway-btn" class="btn btn-accent runaway-btn" type="button">
+              CLICK ME FOR YOUR SURPRISE 🎁
+            </button>
+          </div>
+
+          <p id="runaway-taunt" class="taunt-text" aria-live="polite">
+            You're an athlete, right? Prove it.
+          </p>
+          <p id="runaway-attempts" class="attempts-badge">Failed attempts: 0</p>
+
+          <div id="runaway-success" class="reveal-box hidden" aria-live="polite">
+            <div class="reveal-emoji">😭🎉</div>
+            <h3>YOU ACTUALLY CAUGHT IT! 😭</h3>
+            <p>WE'RE MORE SURPRISED THAN YOU ARE.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. THE HOGWARTS ADMISSION LETTER -->
+    <section id="hogwarts-section" class="section">
+      <div class="container">
+        <div class="card hogwarts-card">
+          <div class="section-tag">WIZARDING WORLD ALERT ⚡🦉</div>
+          <h2 class="section-title">AN IMPORTANT LETTER HAS ARRIVED...</h2>
+
+          <div id="envelope-box" class="envelope-box">
+            <div class="wax-seal">⚡</div>
+            <p class="envelope-label">TO: MISS UNDIRR (HANDLE WITH PATIENCE)</p>
+            <button id="open-letter-btn" class="btn btn-accent btn-lg" type="button">
+              OPEN MY HOGWARTS LETTER ✉️
+            </button>
+          </div>
+
+          <div id="parchment-letter" class="parchment-letter hidden" aria-live="polite">
+            <h3 class="hogwarts-crest">⚡ HOGWARTS SCHOOL OF WITCHCRAFT AND WIZARDRY ⚡</h3>
+            <p><strong>Dear Miss Undirr,</strong></p>
+            <p>
+              We regret to inform you that your application has caused considerable confusion among our professors.
+            </p>
+            <p>
+              After reviewing your behaviour, we have decided to offer you provisional admission.
+            </p>
+            <p>However, you must first pass our personality test.</p>
+
+            <!-- Sorting Ceremony -->
+            <div class="sorting-box">
+              <h4>WHICH HOUSE WILL ACCEPT YOU?</h4>
+              <div class="house-buttons">
+                <button class="house-btn" data-house="gryffindor" type="button">🦁 Gryffindor</button>
+                <button class="house-btn" data-house="slytherin" type="button">🐍 Slytherin</button>
+                <button class="house-btn" data-house="ravenclaw" type="button">🦅 Ravenclaw</button>
+                <button class="house-btn" data-house="hufflepuff" type="button">🦡 Hufflepuff</button>
+              </div>
+              <button id="sort-random-btn" class="btn btn-primary btn-lg" type="button">
+                LET THE HAT SORT ME 🎩
+              </button>
+              <div id="sorting-result" class="sorting-result hidden" aria-live="polite"></div>
+            </div>
+
+            <!-- Fictional Spell Generator -->
+            <div class="spell-box">
+              <button id="cast-spell-btn" class="btn btn-secondary btn-lg" type="button">
+                CAST A SPELL ON YOURSELF ✨
+              </button>
+              <div id="spell-result" class="spell-result hidden" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PERSONAL ROAST GENERATOR (30+ Roasts) -->
+    <section id="roast-section" class="section">
+      <div class="container">
+        <div class="card roast-machine-card">
+          <div class="section-tag">100% FACTUAL DATA 🔥</div>
+          <h2 class="section-title">UNDIRR'S OFFICIAL ROAST MACHINE</h2>
+
+          <div id="roast-machine" class="roast-machine">
+            <div class="machine-top">
+              <span class="machine-light red"></span>
+              <span class="machine-light yellow"></span>
+              <span class="machine-light green"></span>
+              <span class="machine-label">ROAST-O-MATIC 3000</span>
+            </div>
+            <div id="roast-screen" class="machine-screen" aria-live="polite">
+              <span id="roast-emoji" class="roast-emoji">😈</span>
+              <p id="roast-text" class="roast-text">
+                Press the button below for an unfiltered reality check.
+              </p>
+            </div>
+            <div class="machine-controls">
+              <button id="roast-btn" class="btn btn-danger btn-lg" type="button">
+                ROAST ME! 🔥
+              </button>
+              <span id="roast-counter" class="roast-counter">Roasts served: 0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FAKE COMPLIMENT GENERATOR -->
+    <section id="compliment-section" class="section">
+      <div class="container">
+        <div class="card compliment-card">
+          <div class="section-tag">EMOTIONAL WHIPLASH 💗</div>
+          <h2 class="section-title">LET'S SAY SOMETHING NICE ABOUT YOU.</h2>
+
+          <div id="compliment-box" class="compliment-box" aria-live="polite">
+            <p id="compliment-text" class="compliment-text">
+              Tap the button for a totally genuine, 100% sincere compliment.
+            </p>
+          </div>
+
+          <button id="compliment-btn" class="btn btn-primary btn-lg" type="button">
+            GIVE ME A COMPLIMENT 💗
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. THE INTERACTIVE BIRTHDAY CAKE -->
+    <section id="cake-section" class="section">
+      <div class="container">
+        <div class="card cake-card">
+          <div class="section-tag">MAKE A WISH 🎂</div>
+          <h2 class="section-title">THE BIRTHDAY CAKE</h2>
+          <p class="section-desc">Tap the candles (or the button) to blow them out!</p>
+
+          <div id="interactive-cake" class="interactive-cake" role="button" tabindex="0" aria-label="Birthday cake with lit candles. Tap to blow them out.">
+            <div class="candles-row">
+              <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+              <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+              <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+              <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+              <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+            </div>
+            <div class="cake-top-tier">
+              <div class="icing-drips"></div>
+              <div class="sprinkles"></div>
+            </div>
+            <div class="cake-bottom-tier">
+              <div class="cake-ribbon"></div>
+            </div>
+            <div class="cake-plate"></div>
+          </div>
+
+          <div class="cake-actions">
+            <button id="blow-candles-btn" class="btn btn-accent btn-lg" type="button">
+              BLOW OUT CANDLES 🌬️
+            </button>
+          </div>
+
+          <div id="cake-result" class="reveal-box hidden" aria-live="polite">
+            <h3>YOU BLEW OUT THE CANDLES!</h3>
+            <p>Hopefully not your last remaining brain cell. 😭</p>
+            <p class="wish-line">MAKE A WISH, UNDIRR! ✨</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. THE FINAL BIRTHDAY MESSAGE -->
+    <section id="final-section" class="section final-section">
+      <div class="container">
+        <div class="final-card">
+          <div class="final-hearts" aria-hidden="true">💖 ✨ 🏏 🍫 ⚡</div>
+          <h2 class="final-heading">OKAY UNDIRR... JOKES ASIDE. ❤️</h2>
+
+          <div class="final-letter">
+            <p>Happy Birthday, Undirr! 💗</p>
+            <p>
+              I know I've spent this entire website annoying you, roasting you and questioning your existence,
+              but honestly, I wouldn't trade our friendship for anything.
+            </p>
+            <p>
+              You're one of those people who can make ordinary moments memorable, conversations hilarious
+              and boring days a little more interesting.
+            </p>
+            <p>
+              I hope this new year of your life brings you endless happiness, success, good health,
+              beautiful memories and everything your heart wishes for.
+            </p>
+            <p>
+              May you always have a reason to smile, unlimited KitKats, exciting cricket matches,
+              unforgettable runs and a little Hogwarts magic in your life.
+            </p>
+            <p>Keep chasing your dreams just like you chase that runaway button.</p>
+            <p>
+              Never stop being yourself. Stay crazy, stay funny, stay dramatic and keep annoying everyone around you.
+            </p>
+            <p>You deserve all the happiness in the world.</p>
+            <p class="letter-signoff">Happy Birthday once again! 🥹❤️</p>
+          </div>
+
+          <p class="final-tagline">MADE WITH LOVE, ZERO PATIENCE AND 100% ANNOYANCE.</p>
+
+          <button id="final-surprise-btn" class="btn btn-final btn-lg" type="button">
+            ONE LAST SURPRISE? 🎁
+          </button>
+
+          <div id="final-surprise-box" class="final-surprise-box hidden" aria-live="polite">
+            <h3>LOVE YOU, YOU ANNOYING HUMAN! 💖</h3>
+            <p>Happy Birthday, Bestie! Now go eat cake and KitKats and stop bothering me. 🎂🍫🥹</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ANNOYING POPUP MODAL -->
+  <div id="prank-popup" class="prank-modal hidden" role="dialog" aria-modal="true" aria-labelledby="prank-popup-title">
+    <div class="prank-modal-card">
+      <div id="prank-popup-emoji" class="prank-modal-emoji">📢</div>
+      <h3 id="prank-popup-title" class="prank-modal-title">UNDIRR, ARE YOU STILL HERE?</h3>
+      <p id="prank-popup-body" class="prank-modal-body">This website has filed a complaint against you.</p>
+      <button id="prank-popup-close" class="btn btn-primary btn-lg" type="button">OKAY MOM.</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
